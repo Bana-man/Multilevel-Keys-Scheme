@@ -26,7 +26,6 @@ class MultilevelKeysScheme:
       shares = []
       # Initialize random polynomial with secret as the constant term (P(X) = a_(t-1)*X^(t-1) + ... + a_1*X + S)
       poly_coeffs = [random.randint(0, self.p - 1) for _ in range(self.t - 1)] + [secret]
-      # print(poly_coeffs)
     except Exception as e:
       raise ValueError(f"Error initializing share generation: {e}")
 
@@ -40,7 +39,6 @@ class MultilevelKeysScheme:
         shares.append((x,y))
 
       minim_key = np.sum(self.minim_arr[level-1:])
-      print("Level", level, "Poly Coeffs before reduction:", poly_coeffs)
       poly_coeffs[-minim_key:] = [0]*minim_key
 
     return shares
