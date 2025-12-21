@@ -1,0 +1,6 @@
+n
+t
+l
+minim_arr
+assign_arr
+p
