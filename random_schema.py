@@ -124,7 +124,7 @@ def write_instance_to_file(instance: dict, path: Path) -> None:
 
 def main():
   parser = argparse.ArgumentParser(description="Generate random test parameters")
-  parser.add_argument("--out", type=Path, default=Path("testcase/schema/random_schema.txt"), help="Output .txt path")
+  parser.add_argument("--out", type=Path, default=Path("random_schema.txt"), help="Output .txt path")
   parser.add_argument("--seed", type=int, default=None, help="Optional RNG seed for reproducibility")
   parser.add_argument("--l", type=int, default=None, help="Optional override for l")
   parser.add_argument("--n", type=int, default=None, help="Optional override for n")
@@ -133,7 +133,7 @@ def main():
   args = parser.parse_args()
 
   instance = generate_instance(args)
-  write_instance_to_file(instance, args.out)
+  write_instance_to_file(instance, Path("testcase/schema/"+str(args.out)))
 
   print("Generated instance:")
   for k, v in instance.items():
